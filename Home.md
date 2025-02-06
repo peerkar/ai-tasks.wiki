@@ -1,6 +1,6 @@
 # What can AI Tasks Be Used For?
 
-Generally, AI Tasks can be used for example to integrate Liferay functionalities or workflows to AI or to external AI orchestrators like [n8n](https://n8n.io), through the provided Webhook functionality. It makes it easy to integrate to because of a single REST endpoint `/o/ai-tasks/v1.0/generate/`.
+Integrating Liferay to AI with low code approach. AI Tasks can be used for example to integrate Liferay functionalities or workflows to AI or to external AI orchestrators like [n8n](https://n8n.io). The workflow can be accessed through a single REST endpoint `/o/ai-tasks/v1.0/generate/`.
 
 ## Example use cases:
 * Create endpoints for chatbots
