@@ -1,11 +1,4 @@
-# System Requirements
-
-* Liferay DXP 7.4
-* LLM service/account set up
-
-AI Tasks has been built and tested with U128. At least U128 is recommended if building RAG solutions grounding on Liferay semantic search, because of that version+ having the OpenAI and Vertex AI embeddings support. 
-
-# What can be used for?
+# What can AI Tasks Be Used For?
 
 Generally, AI Tasks can be used for example to integrate Liferay functionalities or workflows to AI or to external AI orchestrators like [n8n](https://n8n.io), through the provided Webhook functionality. It makes it easy to integrate to because of a single REST endpoint `/o/ai-tasks/v1.0/generate/`.
 
@@ -58,6 +51,13 @@ If everything was set up correctly, the response, with debug on, should look som
   "took": "1921ms"
 }
 ```
+
+# System Requirements
+
+* Liferay DXP 7.4
+* LLM service/account set up
+
+AI Tasks has been built and tested with U128. At least U128 is recommended if building RAG solutions grounding on Liferay semantic search, because of that version+ having the OpenAI and Vertex AI embeddings support. 
 
 # How To Setup - TL;DR Version
 
