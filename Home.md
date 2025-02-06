@@ -6,7 +6,7 @@ Generally, AI Tasks can be used for example to integrate Liferay functionalities
 * Create endpoints for chatbots
 * Add AI based translation capabilities to Liferay pages, display templates or applications
 * Add AI summarization capabilities to Liferay pages, display templates or applications
-* Add image generation  capabilities to Liferay pages, display templates or applications
+* Add image/content generation  capabilities to Liferay pages, display templates or applications
 * Create RAG chatbots grounding on local Liferay semantic search
 * Integrate to 3rd party (AI) orchestrators
 * Add AI integration to Liferay workflows
