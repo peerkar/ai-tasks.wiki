@@ -1,22 +1,28 @@
 # What can AI Tasks Be Used For?
 
-Integrating Liferay to AI with low code approach. AI Tasks can be used for example to integrate Liferay functionalities or workflows to AI or to external AI orchestrators like [n8n](https://n8n.io). The workflow can be accessed through a single REST endpoint `/o/ai-tasks/v1.0/generate/`.
+Integrating Liferay to AI with **low code** approach. 
+
+AI Tasks can be used for example to integrate Liferay functionalities or workflows to AI or to external AI orchestrators like [n8n](https://n8n.io). 
+
+The AI Task can be accessed through a single REST endpoint `/o/ai-tasks/v1.0/generate/{externalReferenceCodeOfTheAITask}`.
 
 ## Example use cases:
-* Create endpoints for chatbots
+* Create chatbots
 * Add AI based translation capabilities to Liferay pages, display templates or applications
 * Add AI summarization capabilities to Liferay pages, display templates or applications
 * Add image/content generation  capabilities to Liferay pages, display templates or applications
-* Create RAG chatbots grounding on local Liferay semantic search
+* Create RAG chatbots grounded to local Liferay semantic search or for example to Google Search
 * Integrate to 3rd party (AI) orchestrators
-* Add AI integration to Liferay workflows
+* Integrate Liferay workflows to AI
 * Chat interfaces: extend and create your own nodes and AI function callbacks (tools) to operate with Liferay services directly from the AI Task workflow. For example, create a tool for users to manipulate their user account properties through a chat prompt or a tool to create contents based on chat prompt
 
 # How Does It Work - TL;DR Version
 
 The process is straightforward:
 1. Create an AI Task with the provided AI Tasks Admin app
-1. Consume the task through AI Tasks `generate` endpoint. An example text payload `Please tell me a joke` for a task with external reference code `sampleJokingChatbotUsingVertexAI`
+1. Consume the task through AI Tasks `generate` endpoint
+
+ An example text payload `Please tell me a joke` for a task with external reference code `sampleJokingChatbotUsingVertexAI`:
 
 ```
 curl -X 'POST' \
@@ -62,9 +68,10 @@ AI Tasks has been built and tested with U128. At least U128 is recommended if bu
 # How To Setup - TL;DR Version
 
 1. Have a DXP bundle. U128+ recommended
-1. Deploy the AI Tasks modules (see releases)
+1. Deploy the AI Tasks modules
 1. Set up the LLM API:
    1. [Set up local Ollama](https://ollama.com)
+   1. Set up HuggingFace
    1. [Get OpenAI API key](https://platform.openai.com/docs/overview)
    1. [Set up Vertex AI in development environment](https://cloud.google.com/vertex-ai/docs/start/cloud-environment). gcloud CLI is required.
 1. Navigate to AI Tasks Admin app in the _Applications_ menu
@@ -78,6 +85,7 @@ AI Tasks is using [LangChain4J](https://docs.langchain4j.dev) for LLM integratio
 
 Currently supported language models are:
 
+* [HuggingFace Chat Models](https://docs.langchain4j.dev/integrations/language-models/hugging-face/)
 * [Ollama Chat Models](https://docs.langchain4j.dev/integrations/language-models/ollama)
 * [OpenAI Chat Models](https://docs.langchain4j.dev/integrations/language-models/open-ai/)
 * [Google Gemini Chat Models](https://docs.langchain4j.dev/integrations/language-models/google-ai-gemini)
@@ -98,6 +106,6 @@ See the [SPI module](https://github.com/peerkar/ai-tasks/tree/main/liferay-works
 # AI Task Components 
 (Coming soon)
 
-# Configuration Syntax
+# Configuration Reference
 (Coming soon)
 
