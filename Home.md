@@ -1,28 +1,34 @@
-# What can AI Tasks Be Used For?
+# AI Tasks Documentation
 
-Integrating Liferay to AI with **low code** approach. 
+## Introduction
 
-AI Tasks can be used for example to integrate Liferay functionalities or workflows to AI or to external AI orchestrators like [n8n](https://n8n.io). 
+AI Tasks is an Open Source, AI integrated workflow orchestration for Liferay DXP. By integrating large language models into task management, with low-code approach using a visual designer, it streamlines the process of managing even complex business operations. Its goal is to substantially ease, simplify and accelerate the AI integration in Liferay and, rid of the boilerplate code, to lower the costs and reduce the time to market.
 
-The AI Task can be accessed through a single REST endpoint `/o/ai-tasks/v1.0/generate/{externalReferenceCodeOfTheAITask}`.
+## Features
 
-## Example use cases:
-* Create chatbots
-* Add AI based translation capabilities to Liferay pages, display templates or applications
-* Add AI summarization capabilities to Liferay pages, display templates or applications
-* Add image/content generation  capabilities to Liferay pages, display templates or applications
-* Create RAG chatbots grounded to local Liferay semantic search or for example to Google Search
-* Integrate to 3rd party (AI) orchestrators
-* Integrate Liferay workflows to AI
-* Chat interfaces: extend and create your own nodes and AI function callbacks (tools) to operate with Liferay services directly from the AI Task workflow. For example, create a tool for users to manipulate their user account properties through a chat prompt or a tool to create contents based on chat prompt
+* **Workflow Orchestration**: Design workflows with a visual editor. Export & import  as JSON configuration files.
+* **Liferay Integration**: Manage access, permissions and policies with Liferay. Trigger and consume the tasks through REST API.
+* **AI Integration**: Integrate with Vertex AI, OpenAI, Ollama or HuggingFace large language models
+* **Data locality**: Local LLMs supported through Ollama. 
+* **3rd Party Integration**: Integrate to 3rd party workflow automation tools. Let 3rd party tools to integrate  to it via REST APIs.
+* **Open Source**: Extend and customize the task node types and function callback to your needs
 
-# How Does It Work - TL;DR Version
+### Example Use Cases
+* Create (specialized) **chatbots** on Liferay
+* Add AI **translation** capabilities to Liferay pages, display templates or applications
+* Add AI **summarization** capabilities to Liferay pages, display templates or applications
+* Add **image & content generation** capabilities to Liferay pages, display templates or applications
+* Create **RAG chatbots** grounded to local Liferay semantic search or for example to Google Search
+* **Integrate Liferay OOTB workflows with AI**
+* **Create chat interfaces.** Let the chatbot or a voice agent to operate with Liferay services. For example, let users to manipulate their user account, create content or fetch PTO days available from HR system through a chat prompt
 
-The process is straightforward:
-1. Create an AI Task with the provided AI Tasks Admin app
-1. Consume the task through AI Tasks `generate` endpoint
+### How To Use It? (The TL;DR Version)
 
- An example text payload `Please tell me a joke` for a task with external reference code `sampleJokingChatbotUsingVertexAI`:
+1. Create an AI Task, for example a simple LLM chat using the visual designer
+1. From the provided test chatbot, a Liferay display template, client extension, your own frontend or from anywhere, consume the AI Task through its `generate` REST endpoint:
+
+
+For example, to send the text `Please tell me a joke` for an AI Tasks with external reference code `sampleJokingChatbotUsingVertexAI`, one would send a payload like this:
 
 ```
 curl -X 'POST' \
@@ -58,32 +64,17 @@ If everything was set up correctly, the response, with debug on, should look som
 }
 ```
 
-# System Requirements
+
+## System Requirements
 
 * Liferay DXP 7.4
-* LLM service/account set up
+* Java 17
+* External or local AI services / accounts set up
 
-AI Tasks has been built and tested with U128. At least U128 is recommended if building RAG solutions grounding on Liferay semantic search, because of that version+ having the OpenAI and Vertex AI embeddings support. 
+AI Tasks has been built and tested with DXP 7.4 U128. Althrough U128+ is not strictly required, it's recommended especially if building RAG workflows grounding on Liferay semantic search, because U128 adds the OpenAI and Vertex AI embeddings support.
 
-# How To Setup - TL;DR Version
-
-1. Have a DXP bundle. U128+ recommended
-1. Deploy the AI Tasks modules
-1. Set up the LLM API:
-   1. [Set up local Ollama](https://ollama.com)
-   1. Set up HuggingFace
-   1. [Get OpenAI API key](https://platform.openai.com/docs/overview)
-   1. [Set up Vertex AI in development environment](https://cloud.google.com/vertex-ai/docs/start/cloud-environment). gcloud CLI is required.
-1. Navigate to AI Tasks Admin app in the _Applications_ menu
-1. Create a new or import an AI Tasks from our [samples](./samples)
-1. If using imported tasks, set up the API keys and other necessary information in the task nodes
-1. Use the chat preview in the AI Tasks admin to test the workflow
-1. Integrate to the task through REST API. See the [local API test page](http://localhost:8080/o/api?endpoint=http://localhost:8080/o/ai-tasks/v1.0/openapi.json)
-
-# LLM Support
-AI Tasks is using [LangChain4J](https://docs.langchain4j.dev) for LLM integration.
-
-Currently supported language models are:
+### LLM Support
+AI Tasks is using [LangChain4J](https://docs.langchain4j.dev) for LLM integration Currently supported language models are:
 
 * [HuggingFace Chat Models](https://docs.langchain4j.dev/integrations/language-models/hugging-face/)
 * [Ollama Chat Models](https://docs.langchain4j.dev/integrations/language-models/ollama)
@@ -94,7 +85,74 @@ Image models:
 * [OpenAI Dall-E](https://docs.langchain4j.dev/integrations/image-models/dall-e)
 * [Google Imagen](https://docs.langchain4j.dev/integrations/image-models/imagen)
 
-# Extension Points
+## Installation
+
+### Liferay Modules
+
+_(Deployable artifacts coming soon)_
+
+1. Clone the repository:
+```
+git@github.com:peerkar/ai-tasks.git
+```
+2. Set up the Liferay bundle. If using the workspace bundle, go to the `liferay-workspace` folder and run:
+```
+gw initBundle
+```
+3. Start up the DXP and deploy the license
+4. In both the `modules` and `client-extensions` directory run:
+```
+gw deploy
+```
+5. Verify from Liferay logs that all the modules were deployed and started succesfully
+6. Access the _AI Tasks Admin_ app in the _Applications_ menu 
+
+### LLM
+
+Set up the LLM API or service as needed:
+
+* [Ollama](https://ollama.com)
+* [HuggingFace](https://huggingface.co/docs/api-inference/index)
+* [OpenAI API](https://platform.openai.com/docs/overview)
+* [Vertex AI](https://cloud.google.com/vertex-ai/docs/start/cloud-environment). In local development environment, the gcloud CLI is required.
+
+## Quick Start ; Using the Examples
+
+After setting up the Liferay bundle, AI Tasks modules and the desired LLM service, the provided samples can be tested:
+
+1. Go to the _AI Tasks Admin_ app
+1. Use the `Import` to import AI Tasks from the provided [samples](./samples)
+1. Open the imported task for editing
+1. Right click on the task nodes and set up at least the API keys and other necessary information.
+1. Use either the chat preview in the _AI Tasks Admin_ app or the [local API test page](http://localhost:8080/o/api?endpoint=http://localhost:8080/o/ai-tasks/v1.0/openapi.json)  to test the workflow.
+1. Use the provided Chat test application (client extension) to test the task 
+
+## Configuration
+
+_(Coming soon)_
+
+### Using Environment Variables
+The API keys and any text values in the configuration can be set as environment variables to give better protection. To use environment variables, prefix the value in the task node configuration with `env:`.
+For example, to configure the OpenAI authentication key as an environment variable, one could enter in the task configuration:
+```
+env:OPEN_AI_AUTHENTICATION_KEY
+```
+
+
+
+## Triggering AI Tasks
+_(Coming soon)_
+
+### Logging and Debugging
+
+At the moment, there are two options to get details of the task execution:
+
+* Set the `debug: true` in the configuration. This will add LLM debug output to the HTTP response.
+* Set `logRequests: true` and/or `logResponses: true` for a task node. This will output the LLM communication to the Liferay log.
+
+
+
+## Extending
 
 Currently there are 3 extension points:
 * Nodes
@@ -103,9 +161,28 @@ Currently there are 3 extension points:
 
 See the [SPI module](https://github.com/peerkar/ai-tasks/tree/main/liferay-workspace/modules/ai-tasks-spi/src/main/java/fi/soveltia/liferay/aitasks/spi/task).
 
-# AI Task Components 
-(Coming soon)
+## Considerations
 
-# Configuration Reference
-(Coming soon)
+### LLM Quotas
+Always use quotas when integrating to external LLM service providers.
+
+## Known Issues
+
+### Performance
+LLM calls can take a long time to execute, meaning blocked threads. This issue will be mitigated with https://github.com/peerkar/ai-tasks/issues/2
+
+
+### Multimodality
+AI Tasks is using the LangChain4J AI Services, which don't currently support multimodal input. Please see https://github.com/langchain4j/langchain4j/issues/938
+
+### GCloud Client Authentication & Timeouts
+
+Authentication to Vertex AI doesn't work if the gcloud authentication is not done before starting the DXP. To authenticate, enter on the command line:
+```
+gcloud auth application-default login
+gcloud auth login
+```
+If the authorization key is timed out. The portal needs to be shut down before reauthenticating.
+
+
 
