@@ -2,7 +2,7 @@
 
 ## Introduction
 
-AI Tasks is an Open Source, AI integrated workflow orchestration for Liferay DXP. By integrating large language models into task management, with low-code approach using a visual designer, it streamlines the process of managing even complex business operations. Its goal is to substantially ease, simplify and accelerate the AI integration in Liferay and, rid of the boilerplate code, to lower the costs and reduce the time to market.
+AI Tasks is an Open Source, AI integrated workflow orchestration for Liferay DXP. By integrating large language models into task management, with low-code approach using a visual designer, it streamlines the process of managing even complex business operations. Its goal is to substantially ease, simplify and accelerate the AI integration in Liferay and, get rid of the boilerplate code, to lower the costs and reduce the time to market.
 
 ## Features
 
